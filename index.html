@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EtikaTech Quiz</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- SCREEN 1: MENU UTAMA -->
+    <section id="screen-menu" class="screen active">
+      <div class="badge">START UP GAME EDUKASI</div>
+      <h1>ETIKATECH QUIZ</h1>
+      <p class="subtitle">Game Edukasi Etika Profesi TI &amp; Keamanan Siber</p>
+      <div class="highscore-box">
+        Skor Tertinggi: <span id="menu-highscore">0</span>
+      </div>
+      <button class="btn btn-primary" onclick="mulaiGame()">MULAI BERMAIN</button>
+      <button class="btn btn-secondary" onclick="bukaPetunjuk()">PETUNJUK PERMAINAN</button>
+    </section>
+
+    <!-- SCREEN 2: PETUNJUK -->
+    <section id="screen-petunjuk" class="screen">
+      <h2>PETUNJUK PERMAINAN</h2>
+      <ul class="petunjuk-list">
+        <li>Terdapat <strong>10 soal</strong> terbagi menjadi <strong>Level 1 (Dasar)</strong> dan <strong>Level 2 (Lanjutan)</strong>.</li>
+        <li>Setiap soal memiliki batas waktu <strong>15 detik</strong>.</li>
+        <li>Jawaban benar bernilai <strong>+10 poin</strong> dan memunculkan penjelasan <em>feedback</em>.</li>
+        <li>Gunakan tombol <strong>Bantuan 50:50</strong> (1x per permainan) untuk menghapus 2 opsi salah.</li>
+        <li>Skor tertinggi akan tersimpan otomatis di perangkat.</li>
+      </ul>
+      <button class="btn btn-primary" onclick="kembaliKeMenu()">KEMBALI KE MENU UTAMA</button>
+    </section>
+
+    <!-- SCREEN 3: PERMAINAN -->
+    <section id="screen-game" class="screen">
+      <div class="top-bar">
+        <span id="game-level" class="level-tag">Level 1: Dasar</span>
+        <span id="game-skor" class="skor-tag">Skor: 0</span>
+      </div>
+
+      <div class="sub-bar">
+        <span id="game-nomor">Soal 1/10</span>
+        <span id="game-timer" class="timer-tag">Waktu: 15 dtk</span>
+      </div>
+
+      <div id="game-pertanyaan" class="question-box">Memuat soal...</div>
+
+      <div id="opsi-container" class="opsi-group">
+        <button class="btn btn-opsi" id="opsi-0" onclick="pilihJawaban(0)"></button>
+        <button class="btn btn-opsi" id="opsi-1" onclick="pilihJawaban(1)"></button>
+        <button class="btn btn-opsi" id="opsi-2" onclick="pilihJawaban(2)"></button>
+        <button class="btn btn-opsi" id="opsi-3" onclick="pilihJawaban(3)"></button>
+      </div>
+
+      <button id="btn-5050" class="btn btn-warning" onclick="pakaiBantuan5050()">
+        Bantuan 50:50 (1x)
+      </button>
+    </section>
+
+    <!-- SCREEN 4: HASIL AKHIR -->
+    <section id="screen-hasil" class="screen">
+      <h2>HASIL AKHIR</h2>
+      <div id="hasil-skor" class="final-score">0</div>
+      <p id="hasil-detail" class="detail-text">Jawaban Benar: 0 dari 10 soal</p>
+      <p id="hasil-predikat" class="predikat-text">Predikat: -</p>
+
+      <div class="feedback-summary-box">
+        <h3>Feedback Jawaban per Soal</h3>
+        <div id="hasil-feedback-list" class="feedback-list"></div>
+      </div>
+
+      <button class="btn btn-primary" onclick="mulaiGame()">MAIN LAGI</button>
+      <button class="btn btn-secondary" onclick="kembaliKeMenu()">KEMBALI KE MENU UTAMA</button>
+    </section>
+  </div>
+
+  <!-- MODAL FEEDBACK JAWABAN -->
+  <div id="feedback-modal" class="modal hidden">
+    <div class="modal-card">
+      <h3 id="feedback-judul">Feedback</h3>
+      <p id="feedback-teks">Penjelasan jawaban...</p>
+      <button class="btn btn-primary" onclick="lanjutSoalBerikutnya()">LANJUT</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
